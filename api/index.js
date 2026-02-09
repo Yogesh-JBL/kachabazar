@@ -77,7 +77,15 @@ const PORT = process.env.PORT || 5000;
 
 // const server = http.createServer(app);
 
-app.listen(PORT, () => console.log(`server running on port ${PORT}`));
+const server = app.listen(PORT, () => console.log(`server running on port ${PORT}`));
+
+server.on("error", (err) => {
+  if (err.code === "EADDRINUSE") {
+    console.error(`\nPort ${PORT} is already in use. Free it with:\n  kill -9 $(lsof -ti :${PORT})\n`);
+    process.exit(1);
+  }
+  throw err;
+});
 
 // app.listen(PORT, () => console.log(`server running on port ${PORT}`));
 
