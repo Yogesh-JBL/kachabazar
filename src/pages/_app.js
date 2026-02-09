@@ -1,3 +1,4 @@
+import "@lib/unhandledRejectionHandler";
 import "@styles/custom.css";
 import { CartProvider } from "react-use-cart";
 import { Elements } from "@stripe/react-stripe-js";
@@ -32,20 +33,57 @@ const queryClient = new QueryClient({
   },
 });
 
+function isBackendConnectionError(reason) {
+  if (!reason) return false;
+  const code = reason.code ?? reason.cause?.code;
+  const causeCode = reason.cause?.code ?? reason.cause?.cause?.code;
+  const isAggregate =
+    reason.name === "AggregateError" &&
+    (reason.code === "ECONNREFUSED" || (reason.errors && reason.errors.length));
+  return (
+    code === "ECONNREFUSED" ||
+    code === "ERR_NETWORK" ||
+    code === "ERR_BAD_RESPONSE" ||
+    causeCode === "ECONNRESET" ||
+    (reason.message === "fetch failed" && causeCode === "ECONNRESET") ||
+    isAggregate
+  );
+}
+
 function MyApp({ Component, pageProps }) {
   const router = useRouter();
   const [storeSetting, setStoreSetting] = useState(null);
+
+  useEffect(() => {
+    const onUnhandledRejection = (event) => {
+      if (isBackendConnectionError(event.reason)) {
+        event.preventDefault?.();
+        event.stopImmediatePropagation?.();
+        console.warn(
+          "[Store] Backend API unreachable or error. Start backend: cd backend && npm run dev — or check NEXT_PUBLIC_API_BASE_URL in .env.local"
+        );
+      }
+    };
+    window.addEventListener("unhandledrejection", onUnhandledRejection, true);
+    return () => window.removeEventListener("unhandledrejection", onUnhandledRejection, true);
+  }, []);
 
   useEffect(() => {
     const fetchStoreSettings = async () => {
       try {
         const settings = await queryClient.fetchQuery({
           queryKey: ["storeSetting"],
-          queryFn: () => SettingServices.getStoreSetting(),
+          queryFn: async () => {
+            try {
+              return await SettingServices.getStoreSetting();
+            } catch (e) {
+              return null;
+            }
+          },
           staleTime: 4 * 60 * 1000, // Cache data for 4 minutes
         });
 
-        setStoreSetting(settings);
+        setStoreSetting(settings || null);
 
         // Initialize Google Analytics
         if (settings?.google_analytic_status) {

@@ -229,7 +229,7 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
   );
 };
 
-export const getServerSideProps = async (context) => {
+async function getServerSidePropsImpl(context) {
   const { cookies } = context.req;
   const { query, _id } = context.query;
 
@@ -260,6 +260,21 @@ export const getServerSideProps = async (context) => {
       discountProducts,
     },
   };
+}
+
+export const getServerSideProps = async (context) => {
+  try {
+    return await getServerSidePropsImpl(context);
+  } catch (err) {
+    return {
+      props: {
+        attributes: [],
+        cookies: context.req?.cookies ?? {},
+        popularProducts: [],
+        discountProducts: [],
+      },
+    };
+  }
 };
 
 export default Home;

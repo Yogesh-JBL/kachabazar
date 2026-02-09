@@ -58,9 +58,16 @@ const NavbarPromo = () => {
   };
   const { data: languages, isFetched } = useQuery({
     queryKey: ["languages"],
-    queryFn: async () => await SettingServices.getShowingLanguage(),
+    queryFn: async () => {
+      try {
+        return await SettingServices.getShowingLanguage();
+      } catch (e) {
+        return [];
+      }
+    },
     staleTime: 10 * 60 * 1000, //cache for 10 minutes,
     gcTime: 15 * 60 * 1000,
+    retry: false,
   });
 
   const currentLanguage = Cookies.get("_curr_lang");

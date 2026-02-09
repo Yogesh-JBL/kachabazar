@@ -18,12 +18,17 @@ const queryClient = new QueryClient({
 });
 
 export const getDynamicAuthOptions = async () => {
-  // Fetch store settings from the cache or trigger a fetch if not cached
-  const storeSetting = await queryClient.fetchQuery({
-    queryKey: ["storeSetting"],
-    queryFn: () => SettingServices.getStoreSetting(),
-    staleTime: 4 * 60 * 1000, // Api request after 4 minutes
-  });
+  // Fetch store settings; use fallback when API is down so auth route doesn't 500
+  let storeSetting = null;
+  try {
+    storeSetting = await queryClient.fetchQuery({
+      queryKey: ["storeSetting"],
+      queryFn: () => SettingServices.getStoreSetting(),
+      staleTime: 4 * 60 * 1000, // Api request after 4 minutes
+    });
+  } catch (err) {
+    // Backend unreachable or 500; continue with empty config (social login disabled)
+  }
 
   // console.log("storeSetting", storeSetting);
 

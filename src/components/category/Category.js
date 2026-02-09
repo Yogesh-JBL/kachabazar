@@ -19,7 +19,14 @@ const Category = () => {
 
   const { data, error, isLoading, isFetched } = useQuery({
     queryKey: ["category"],
-    queryFn: async () => await CategoryServices.getShowingCategory(),
+    queryFn: async () => {
+      try {
+        return await CategoryServices.getShowingCategory();
+      } catch (e) {
+        return [];
+      }
+    },
+    retry: false,
   });
 
   // console.log("data", data, "error", error, "isFetched", isFetched);

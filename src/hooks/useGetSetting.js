@@ -13,9 +13,16 @@ const useGetSetting = () => {
 
   const { data: globalSetting } = useQuery({
     queryKey: ["globalSetting"],
-    queryFn: async () => await SettingServices.getGlobalSetting(),
+    queryFn: async () => {
+      try {
+        return await SettingServices.getGlobalSetting();
+      } catch (e) {
+        return null;
+      }
+    },
     staleTime: 10 * 60 * 1000, //cache for 10minutes
     gcTime: 15 * 60 * 1000,
+    retry: false,
   });
 
   const {
@@ -25,9 +32,16 @@ const useGetSetting = () => {
     isLoading: loading,
   } = useQuery({
     queryKey: ["storeCustomization"],
-    queryFn: async () => await SettingServices.getStoreCustomizationSetting(),
+    queryFn: async () => {
+      try {
+        return await SettingServices.getStoreCustomizationSetting();
+      } catch (e) {
+        return null;
+      }
+    },
     staleTime: 20 * 60 * 1000, //cache for 20 minutes,
     gcTime: 25 * 60 * 1000,
+    retry: false,
   });
 
   // console.log("data", Object.keys(data)?.length > 0, "isFetched", isFetched);

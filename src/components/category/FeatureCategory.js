@@ -21,7 +21,14 @@ const FeatureCategory = () => {
     isLoading: loading,
   } = useQuery({
     queryKey: ["category"],
-    queryFn: async () => await CategoryServices.getShowingCategory(),
+    queryFn: async () => {
+      try {
+        return await CategoryServices.getShowingCategory();
+      } catch (e) {
+        return [];
+      }
+    },
+    retry: false,
   });
 
   // console.log("category", data);
@@ -41,7 +48,7 @@ const FeatureCategory = () => {
         <CMSkeleton count={10} height={20} error={error} loading={loading} />
       ) : (
         <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-6">
-          {data[0]?.children?.map((category, i) => (
+          {(data && data[0]?.children) ? data[0].children.map((category, i) => (
             <li className="group" key={i + 1}>
               <div className="flex w-full h-full border border-gray-100 shadow-sm bg-white p-4 cursor-pointer transition duration-200 ease-linear transform group-hover:shadow-lg">
                 <div className="flex items-center">
@@ -102,7 +109,7 @@ const FeatureCategory = () => {
                 </div>
               </div>
             </li>
-          ))}
+          )) : null}
         </ul>
       )}
     </>
