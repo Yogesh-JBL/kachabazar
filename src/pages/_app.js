@@ -20,6 +20,7 @@ import { UserProvider } from "@context/UserContext";
 import DefaultSeo from "@components/common/DefaultSeo";
 import { SidebarProvider } from "@context/SidebarContext";
 import SettingServices from "@services/SettingServices";
+import PageTransition from "@components/3d/PageTransition";
 
 let persistor = persistStore(store);
 let stripePromise = getStripe();
@@ -125,7 +126,9 @@ function MyApp({ Component, pageProps }) {
                   <Elements stripe={stripePromise}>
                     <CartProvider>
                       <DefaultSeo />
-                      <Component {...pageProps} />
+                      <PageTransition>
+                        <Component {...pageProps} />
+                      </PageTransition>
                     </CartProvider>
                   </Elements>
                 </SidebarProvider>

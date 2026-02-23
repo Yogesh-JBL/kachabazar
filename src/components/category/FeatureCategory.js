@@ -31,8 +31,6 @@ const FeatureCategory = () => {
     retry: false,
   });
 
-  // console.log("category", data);
-
   const handleCategoryClick = (id, categoryName) => {
     const category_name = categoryName
       .toLowerCase()
@@ -50,7 +48,7 @@ const FeatureCategory = () => {
         <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-6">
           {(data && data[0]?.children) ? data[0].children.map((category, i) => (
             <li className="group" key={i + 1}>
-              <div className="flex w-full h-full border border-gray-100 shadow-sm bg-white p-4 cursor-pointer transition duration-200 ease-linear transform group-hover:shadow-lg">
+              <div className="flex w-full h-full border border-dark-600 glass-card p-4 cursor-pointer transition duration-200 ease-linear transform group-hover:shadow-[0_0_20px_rgba(0,245,255,0.1)] group-hover:border-neon-cyan/30">
                 <div className="flex items-center">
                   <div>
                     {category.icon ? (
@@ -59,6 +57,7 @@ const FeatureCategory = () => {
                         alt="category"
                         width={35}
                         height={35}
+                        className="brightness-110"
                       />
                     ) : (
                       <Image
@@ -78,7 +77,7 @@ const FeatureCategory = () => {
                           showingTranslateValue(category?.name)
                         )
                       }
-                      className="text-sm text-gray-600 font-medium leading-tight line-clamp-1 group-hover:text-orange-500"
+                      className="text-sm text-gray-300 font-medium leading-tight line-clamp-1 group-hover:text-neon-cyan transition-colors"
                     >
                       {showingTranslateValue(category?.name)}
                     </h3>
@@ -86,7 +85,7 @@ const FeatureCategory = () => {
                       {category?.children?.slice(0, 3).map((child) => (
                         <li
                           key={child._id}
-                          className="hover:text-orange-500 hover:ml-2 transition-all duration-150"
+                          className="hover:text-neon-purple hover:ml-2 transition-all duration-150"
                         >
                           <a
                             onClick={() =>
@@ -95,9 +94,9 @@ const FeatureCategory = () => {
                                 showingTranslateValue(child?.name)
                               )
                             }
-                            className="flex items-center font-serif text-xs text-gray-400 cursor-pointer"
+                            className="flex items-center font-serif text-xs text-gray-500 cursor-pointer hover:text-neon-cyan"
                           >
-                            <span className="text-xs text-gray-400 ">
+                            <span className="text-xs text-gray-500">
                               <IoChevronForwardSharp />
                             </span>
                             {showingTranslateValue(child?.name)}

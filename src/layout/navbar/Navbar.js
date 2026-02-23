@@ -27,14 +27,9 @@ const Navbar = () => {
 
   const { storeCustomizationSetting } = useGetSetting();
 
-  // console.log("storeCustomizationSetting", storeCustomizationSetting);
-
-  // console.log("t", t, "lang::::", lang);
-
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    // return;
     if (searchText) {
       router.push(`/search?query=${searchText}`, null, { scroll: false });
       setSearchText("");
@@ -45,15 +40,10 @@ const Navbar = () => {
     }
   };
 
-  // console.log(
-  //   "storeCustomizationSetting?.navbar?.header_logo",
-  //   storeCustomizationSetting?.navbar?.logo
-  // );
-
   return (
     <>
       <CartDrawer />
-      <div className="bg-emerald-500 sticky top-0 z-20">
+      <div className="glass-nav sticky top-0 z-20 transition-all duration-300">
         <div className="max-w-screen-2xl mx-auto px-3 sm:px-10">
           <div className="top-bar h-16 lg:h-auto flex items-center justify-between py-4 mx-auto">
             <Link
@@ -65,7 +55,7 @@ const Navbar = () => {
                   width="0"
                   height="0"
                   sizes="100vw"
-                  className="w-full h-auto"
+                  className="w-full h-auto brightness-110"
                   priority
                   src={
                     storeCustomizationSetting?.navbar?.logo ||
@@ -80,20 +70,20 @@ const Navbar = () => {
                 <div className="flex flex-col mx-auto w-full">
                   <form
                     onSubmit={handleSubmit}
-                    className="relative pr-12 md:pr-14 bg-white overflow-hidden shadow-sm rounded-md w-full"
+                    className="relative pr-12 md:pr-14 glass-input overflow-hidden rounded-xl w-full"
                   >
                     <label className="flex items-center py-0.5">
                       <input
                         onChange={(e) => setSearchText(e.target.value)}
                         value={searchText}
-                        className="form-input w-full pl-5 appearance-none transition ease-in-out border text-input text-sm font-sans rounded-md min-h-10 h-10 duration-200 bg-white focus:ring-0 outline-none border-none focus:outline-none placeholder-gray-500 placeholder-opacity-75"
+                        className="form-input w-full pl-5 appearance-none transition ease-in-out border-none text-sm font-sans rounded-xl min-h-10 h-10 duration-200 bg-transparent focus:ring-0 outline-none focus:outline-none text-gray-100 placeholder-gray-500"
                         placeholder={t("search-placeholder")}
                       />
                     </label>
                     <button
                       aria-label="Search"
                       type="submit"
-                      className="outline-none text-xl text-gray-400 absolute top-0 right-0 end-0 w-12 md:w-14 h-full flex items-center justify-center transition duration-200 ease-in-out hover:text-heading focus:outline-none"
+                      className="outline-none text-xl text-neon-cyan absolute top-0 right-0 end-0 w-12 md:w-14 h-full flex items-center justify-center transition duration-200 ease-in-out hover:text-white focus:outline-none"
                     >
                       <IoSearchOutline />
                     </button>
@@ -103,7 +93,7 @@ const Navbar = () => {
             </div>
             <div className="hidden md:hidden md:items-center lg:flex xl:block absolute inset-y-0 right-0 pr-2 sm:static sm:inset-auto sm:ml-6 sm:pr-0">
               <button
-                className="pr-5 text-white text-2xl font-bold"
+                className="pr-5 text-gray-300 hover:text-neon-cyan text-2xl font-bold transition-colors duration-300"
                 aria-label="Alert"
               >
                 <FiBell className="w-6 h-6 drop-shadow-xl" />
@@ -111,9 +101,9 @@ const Navbar = () => {
               <button
                 aria-label="Total"
                 onClick={toggleCartDrawer}
-                className="relative px-5 text-white text-2xl font-bold"
+                className="relative px-5 text-gray-300 hover:text-neon-cyan text-2xl font-bold transition-colors duration-300"
               >
-                <span className="absolute z-10 top-0 right-0 inline-flex items-center justify-center p-1 h-5 w-5 text-xs font-medium leading-none text-red-100 transform -translate-x-1/2 -translate-y-1/2 bg-red-500 rounded-full">
+                <span className="absolute z-10 top-0 right-0 inline-flex items-center justify-center p-1 h-5 w-5 text-xs font-medium leading-none text-white transform -translate-x-1/2 -translate-y-1/2 bg-neon-pink rounded-full shadow-neon animate-glow-pulse">
                   {totalItems}
                 </span>
                 <FiShoppingCart className="w-6 h-6 drop-shadow-xl" />
@@ -121,7 +111,7 @@ const Navbar = () => {
               {/* Profile dropdown */}
 
               <button
-                className="pl-5 text-white text-2xl font-bold"
+                className="pl-5 text-gray-300 hover:text-neon-cyan text-2xl font-bold transition-colors duration-300"
                 aria-label="Login"
               >
                 {userInfo?.image ? (
@@ -134,13 +124,13 @@ const Navbar = () => {
                       height={29}
                       src={userInfo?.image}
                       alt="user"
-                      className="bg-white rounded-full"
+                      className="rounded-full ring-2 ring-neon-cyan/30"
                     />
                   </Link>
                 ) : userInfo?.name ? (
                   <Link
                     href="/user/dashboard"
-                    className="leading-none font-bold font-serif block"
+                    className="leading-none font-bold font-serif block text-neon-cyan"
                   >
                     {userInfo?.name[0]}
                   </Link>

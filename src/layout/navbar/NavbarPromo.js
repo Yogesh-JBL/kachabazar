@@ -82,7 +82,7 @@ const NavbarPromo = () => {
 
   return (
     <>
-      <div className="hidden lg:block xl:block bg-white border-b">
+      <div className="hidden lg:block xl:block bg-dark-800 border-b border-dark-700">
         <div className="max-w-screen-2xl mx-auto px-3 sm:px-10 h-12 flex justify-between items-center">
           <div className="inline-flex">
             <Popover className="relative">
@@ -94,43 +94,43 @@ const NavbarPromo = () => {
                   >
                     {storeCustomizationSetting?.navbar
                       ?.categories_menu_status && (
-                      <Popover className="relative font-serif">
-                        <Popover.Button className="group inline-flex items-center py-2 hover:text-emerald-600 focus:outline-none">
-                          <span className="font-serif text-sm font-medium">
-                            {showingTranslateValue(
-                              storeCustomizationSetting?.navbar?.categories
-                            )}
-                          </span>
+                        <Popover className="relative font-serif">
+                          <Popover.Button className="group inline-flex items-center py-2 text-gray-300 hover:text-neon-cyan focus:outline-none">
+                            <span className="font-serif text-sm font-medium">
+                              {showingTranslateValue(
+                                storeCustomizationSetting?.navbar?.categories
+                              )}
+                            </span>
 
-                          <ChevronDownIcon
-                            className="ml-1 h-3 w-3 group-hover:text-emerald-600"
-                            aria-hidden="true"
-                          />
-                        </Popover.Button>
+                            <ChevronDownIcon
+                              className="ml-1 h-3 w-3 group-hover:text-neon-cyan"
+                              aria-hidden="true"
+                            />
+                          </Popover.Button>
 
-                        <Transition
-                          as={Fragment}
-                          enter="transition ease-out duration-200"
-                          enterFrom="opacity-0 translate-y-1"
-                          enterTo="opacity-100 translate-y-0"
-                          leave="transition ease-in duration-150"
-                          leaveFrom="opacity-100 translate-y-0"
-                          leaveTo="opacity-0 translate-y-1"
-                        >
-                          <Popover.Panel className="absolute z-10 -ml-1 mt-1 transform w-screen max-w-xs c-h-65vh bg-white">
-                            <div className="rounded-md shadow-lg ring-1 ring-black ring-opacity-5 overflow-y-scroll flex-grow scrollbar-hide w-full h-full">
-                              <Category />
-                            </div>
-                          </Popover.Panel>
-                        </Transition>
-                      </Popover>
-                    )}
+                          <Transition
+                            as={Fragment}
+                            enter="transition ease-out duration-200"
+                            enterFrom="opacity-0 translate-y-1"
+                            enterTo="opacity-100 translate-y-0"
+                            leave="transition ease-in duration-150"
+                            leaveFrom="opacity-100 translate-y-0"
+                            leaveTo="opacity-0 translate-y-1"
+                          >
+                            <Popover.Panel className="absolute z-10 -ml-1 mt-1 transform w-screen max-w-xs c-h-65vh glass-panel">
+                              <div className="rounded-md shadow-lg ring-1 ring-white ring-opacity-10 overflow-y-scroll flex-grow scrollbar-hide w-full h-full">
+                                <Category />
+                              </div>
+                            </Popover.Panel>
+                          </Transition>
+                        </Popover>
+                      )}
 
                     {storeCustomizationSetting?.navbar?.about_menu_status && (
                       <Link
                         href="/about-us"
                         onClick={() => setIsLoading(!isLoading)}
-                        className="font-serif mx-4 py-2 text-sm font-medium hover:text-emerald-600"
+                        className="font-serif mx-4 py-2 text-sm font-medium text-gray-300 hover:text-neon-cyan transition-colors"
                       >
                         {showingTranslateValue(
                           storeCustomizationSetting?.navbar?.about_us
@@ -142,7 +142,7 @@ const NavbarPromo = () => {
                       <Link
                         onClick={() => setIsLoading(!isLoading)}
                         href="/contact-us"
-                        className="font-serif mx-4 py-2 text-sm font-medium hover:text-emerald-600"
+                        className="font-serif mx-4 py-2 text-sm font-medium text-gray-300 hover:text-neon-cyan transition-colors"
                       >
                         {showingTranslateValue(
                           storeCustomizationSetting?.navbar?.contact_us
@@ -151,14 +151,14 @@ const NavbarPromo = () => {
                     )}
 
                     <Popover className="relative font-serif">
-                      <Popover.Button className="group inline-flex items-center py-2 text-sm font-medium hover:text-emerald-600 focus:outline-none">
+                      <Popover.Button className="group inline-flex items-center py-2 text-sm font-medium text-gray-300 hover:text-neon-cyan focus:outline-none">
                         <span>
                           {showingTranslateValue(
                             storeCustomizationSetting?.navbar?.pages
                           )}
                         </span>
                         <ChevronDownIcon
-                          className="ml-1 h-3 w-3 group-hover:text-emerald-600"
+                          className="ml-1 h-3 w-3 group-hover:text-neon-cyan"
                           aria-hidden="true"
                         />
                       </Popover.Button>
@@ -171,34 +171,34 @@ const NavbarPromo = () => {
                         leaveFrom="opacity-100 translate-y-0"
                         leaveTo="opacity-0 translate-y-1"
                       >
-                        <Popover.Panel className="absolute z-10 -ml-1 mt-1 transform w-screen max-w-xs bg-white">
-                          <div className="rounded-lg shadow-lg ring-1 ring-black ring-opacity-5 overflow-y-scroll flex-grow scrollbar-hide w-full h-full">
+                        <Popover.Panel className="absolute z-10 -ml-1 mt-1 transform w-screen max-w-xs glass-panel">
+                          <div className="rounded-lg shadow-lg ring-1 ring-white ring-opacity-10 overflow-y-scroll flex-grow scrollbar-hide w-full h-full">
                             <div className="relative grid gap-2 px-6 py-6">
                               {storeCustomizationSetting?.navbar
                                 ?.offers_menu_status && (
-                                <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
-                                  <div className="w-full flex">
-                                    <FiGift className="my-auto" />
-                                    <Link
-                                      href="/offer"
-                                      onClick={() => setIsLoading(!isLoading)}
-                                      className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
-                                    >
-                                      {showingTranslateValue(
-                                        storeCustomizationSetting?.navbar
-                                          ?.offers
-                                      )}
-                                    </Link>
-                                  </div>
-                                </span>
-                              )}
-                              <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
+                                  <span className="p-2  font-serif items-center rounded-md hover:bg-dark-600 w-full hover:text-neon-cyan text-gray-300">
+                                    <div className="w-full flex">
+                                      <FiGift className="my-auto" />
+                                      <Link
+                                        href="/offer"
+                                        onClick={() => setIsLoading(!isLoading)}
+                                        className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-neon-cyan"
+                                      >
+                                        {showingTranslateValue(
+                                          storeCustomizationSetting?.navbar
+                                            ?.offers
+                                        )}
+                                      </Link>
+                                    </div>
+                                  </span>
+                                )}
+                              <span className="p-2  font-serif items-center rounded-md hover:bg-dark-600 w-full hover:text-neon-cyan text-gray-300">
                                 <div className="w-full flex">
                                   <FiShoppingBag className="my-auto" />
                                   <Link
                                     href="/checkout"
                                     onClick={() => setIsLoading(!isLoading)}
-                                    className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
+                                    className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-neon-cyan"
                                   >
                                     {showingTranslateValue(
                                       storeCustomizationSetting?.navbar
@@ -210,99 +210,99 @@ const NavbarPromo = () => {
 
                               {storeCustomizationSetting?.navbar
                                 ?.faq_status && (
-                                <span className="p-2 font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
-                                  <div className="w-full flex">
-                                    <FiHelpCircle className="my-auto" />
-                                    <Link
-                                      href="/faq"
-                                      onClick={() => setIsLoading(!isLoading)}
-                                      className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
-                                    >
-                                      {showingTranslateValue(
-                                        storeCustomizationSetting?.navbar?.faq
-                                      )}
-                                    </Link>
-                                  </div>
-                                </span>
-                              )}
+                                  <span className="p-2 font-serif items-center rounded-md hover:bg-dark-600 w-full hover:text-neon-cyan text-gray-300">
+                                    <div className="w-full flex">
+                                      <FiHelpCircle className="my-auto" />
+                                      <Link
+                                        href="/faq"
+                                        onClick={() => setIsLoading(!isLoading)}
+                                        className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
+                                      >
+                                        {showingTranslateValue(
+                                          storeCustomizationSetting?.navbar?.faq
+                                        )}
+                                      </Link>
+                                    </div>
+                                  </span>
+                                )}
 
                               {storeCustomizationSetting?.navbar
                                 ?.about_menu_status && (
-                                <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
-                                  <div className="w-full flex">
-                                    <FiUsers className="my-auto" />
-                                    <Link
-                                      href="/about-us"
-                                      onClick={() => setIsLoading(!isLoading)}
-                                      className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
-                                    >
-                                      {showingTranslateValue(
-                                        storeCustomizationSetting?.navbar
-                                          ?.about_us
-                                      )}
-                                    </Link>
-                                  </div>
-                                </span>
-                              )}
+                                  <span className="p-2  font-serif items-center rounded-md hover:bg-dark-600 w-full hover:text-neon-cyan text-gray-300">
+                                    <div className="w-full flex">
+                                      <FiUsers className="my-auto" />
+                                      <Link
+                                        href="/about-us"
+                                        onClick={() => setIsLoading(!isLoading)}
+                                        className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
+                                      >
+                                        {showingTranslateValue(
+                                          storeCustomizationSetting?.navbar
+                                            ?.about_us
+                                        )}
+                                      </Link>
+                                    </div>
+                                  </span>
+                                )}
 
                               {storeCustomizationSetting?.navbar
                                 ?.contact_menu_status && (
-                                <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
-                                  <div className="w-full flex">
-                                    <FiPhoneIncoming className="my-auto" />
-                                    <Link
-                                      href="/contact-us"
-                                      onClick={() => setIsLoading(!isLoading)}
-                                      className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
-                                    >
-                                      {showingTranslateValue(
-                                        storeCustomizationSetting?.navbar
-                                          ?.contact_us
-                                      )}
-                                    </Link>
-                                  </div>
-                                </span>
-                              )}
+                                  <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
+                                    <div className="w-full flex">
+                                      <FiPhoneIncoming className="my-auto" />
+                                      <Link
+                                        href="/contact-us"
+                                        onClick={() => setIsLoading(!isLoading)}
+                                        className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
+                                      >
+                                        {showingTranslateValue(
+                                          storeCustomizationSetting?.navbar
+                                            ?.contact_us
+                                        )}
+                                      </Link>
+                                    </div>
+                                  </span>
+                                )}
 
                               {storeCustomizationSetting?.navbar
                                 ?.privacy_policy_status && (
-                                <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
-                                  <div className="w-full flex">
-                                    <FiPocket className="my-auto" />
-                                    <Link
-                                      href="/privacy-policy"
-                                      onClick={() => setIsLoading(!isLoading)}
-                                      className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
-                                    >
-                                      {showingTranslateValue(
-                                        storeCustomizationSetting?.navbar
-                                          ?.privacy_policy
-                                      )}
-                                    </Link>
-                                  </div>
-                                </span>
-                              )}
+                                  <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
+                                    <div className="w-full flex">
+                                      <FiPocket className="my-auto" />
+                                      <Link
+                                        href="/privacy-policy"
+                                        onClick={() => setIsLoading(!isLoading)}
+                                        className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
+                                      >
+                                        {showingTranslateValue(
+                                          storeCustomizationSetting?.navbar
+                                            ?.privacy_policy
+                                        )}
+                                      </Link>
+                                    </div>
+                                  </span>
+                                )}
 
                               {storeCustomizationSetting?.navbar
                                 ?.term_and_condition_status && (
-                                <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
-                                  <div className="w-full flex">
-                                    <FiFileText className="my-auto" />
-                                    <Link
-                                      href="/terms-and-conditions"
-                                      onClick={() => setIsLoading(!isLoading)}
-                                      className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
-                                    >
-                                      {showingTranslateValue(
-                                        storeCustomizationSetting?.navbar
-                                          ?.term_and_condition
-                                      )}
-                                    </Link>
-                                  </div>
-                                </span>
-                              )}
+                                  <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
+                                    <div className="w-full flex">
+                                      <FiFileText className="my-auto" />
+                                      <Link
+                                        href="/terms-and-conditions"
+                                        onClick={() => setIsLoading(!isLoading)}
+                                        className="relative inline-flex items-center font-serif ml-2 py-0 rounded text-sm font-medium  hover:text-emerald-600"
+                                      >
+                                        {showingTranslateValue(
+                                          storeCustomizationSetting?.navbar
+                                            ?.term_and_condition
+                                        )}
+                                      </Link>
+                                    </div>
+                                  </span>
+                                )}
 
-                              <span className="p-2  font-serif items-center rounded-md hover:bg-gray-50 w-full hover:text-emerald-600">
+                              <span className="p-2  font-serif items-center rounded-md hover:bg-dark-600 w-full hover:text-neon-cyan text-gray-300">
                                 <div className="w-full flex">
                                   <FiAlertCircle className="my-auto" />
                                   <Link
@@ -324,14 +324,14 @@ const NavbarPromo = () => {
                       <Link
                         href="/offer"
                         onClick={() => setIsLoading(!isLoading)}
-                        className="relative inline-flex items-center  bg-red-100 font-serif ml-4 py-0 px-2 rounded text-sm font-medium text-red-500 hover:text-emerald-600"
+                        className="relative inline-flex items-center bg-neon-pink/20 font-serif ml-4 py-0 px-2 rounded text-sm font-medium text-neon-pink hover:text-neon-cyan transition-colors"
                       >
                         {showingTranslateValue(
                           storeCustomizationSetting?.navbar?.offers
                         )}
                         <div className="absolute flex w-2 h-2 left-auto -right-1 -top-1">
-                          <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-red-400 opacity-75"></span>
-                          <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                          <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-neon-pink opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-neon-pink"></span>
                         </div>
                       </Link>
                     )}
@@ -375,7 +375,7 @@ const NavbarPromo = () => {
               <Link
                 onClick={() => setIsLoading(!isLoading)}
                 href="/privacy-policy"
-                className="font-serif mx-4 py-2 text-sm font-medium hover:text-emerald-600"
+                className="font-serif mx-4 py-2 text-sm font-medium text-gray-300 hover:text-neon-cyan transition-colors"
               >
                 {showingTranslateValue(
                   storeCustomizationSetting?.navbar?.privacy_policy

@@ -40,7 +40,7 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
         <Layout>
           <div className="min-h-screen">
             <StickyCart />
-            <div className="bg-white">
+            <div className="bg-dark-900">
               <div className="mx-auto py-5 max-w-screen-2xl px-3 sm:px-10">
                 <div className="flex w-full">
                   <div className="flex-shrink-0 xl:pr-6 lg:block w-full lg:w-3/5">
@@ -51,7 +51,7 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
                   </div>
                 </div>
                 {storeCustomizationSetting?.home?.promotion_banner_status && (
-                  <div className="bg-orange-100 px-10 py-6 rounded-lg mt-6">
+                  <div className="bg-dark-800 px-10 py-6 rounded-lg mt-6 border border-dark-700">
                     <Banner />
                   </div>
                 )}
@@ -60,11 +60,11 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
 
             {/* feature category's */}
             {storeCustomizationSetting?.home?.featured_status && (
-              <div className="bg-gray-100 lg:py-16 py-10">
+              <div className="bg-dark-900 lg:py-16 py-10">
                 <div className="mx-auto max-w-screen-2xl px-3 sm:px-10">
                   <div className="mb-10 flex justify-center">
                     <div className="text-center w-full lg:w-2/5">
-                      <h2 className="text-xl lg:text-2xl mb-2 font-serif font-semibold">
+                      <h2 className="text-xl lg:text-2xl mb-2 font-serif font-semibold text-gray-100">
                         <CMSkeleton
                           count={1}
                           height={30}
@@ -72,7 +72,7 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
                           data={storeCustomizationSetting?.home?.feature_title}
                         />
                       </h2>
-                      <p className="text-base font-sans text-gray-600 leading-6">
+                      <p className="text-base font-sans text-gray-400 leading-6">
                         <CMSkeleton
                           count={4}
                           height={10}
@@ -86,17 +86,19 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
                     </div>
                   </div>
 
-                  <FeatureCategory />
+                  <div className="bg-dark-800 rounded-xl p-4 mt-6 border border-dark-700">
+                    <FeatureCategory />
+                  </div>
                 </div>
               </div>
             )}
 
             {/* popular products */}
             {storeCustomizationSetting?.home?.popular_products_status && (
-              <div className="bg-gray-50 lg:py-16 py-10 mx-auto max-w-screen-2xl px-3 sm:px-10">
+              <div className="bg-dark-900 lg:py-16 py-10 mx-auto max-w-screen-2xl px-3 sm:px-10">
                 <div className="mb-10 flex justify-center">
                   <div className="text-center w-full lg:w-2/5">
-                    <h2 className="text-xl lg:text-2xl mb-2 font-serif font-semibold">
+                    <h2 className="text-xl lg:text-2xl mb-2 font-serif font-semibold text-gray-100">
                       <CMSkeleton
                         count={1}
                         height={30}
@@ -104,7 +106,7 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
                         data={storeCustomizationSetting?.home?.popular_title}
                       />
                     </h2>
-                    <p className="text-base font-sans text-gray-600 leading-6">
+                    <p className="text-base font-sans text-gray-400 leading-6">
                       <CMSkeleton
                         count={5}
                         height={10}
@@ -152,7 +154,7 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
             {storeCustomizationSetting?.home?.delivery_status && (
               <div className="block mx-auto max-w-screen-2xl">
                 <div className="mx-auto max-w-screen-2xl px-4 sm:px-10">
-                  <div className="lg:p-16 p-6 bg-emerald-500 shadow-sm border rounded-lg">
+                  <div className="bg-dark-900 min-w-0 w-full lg:p-16 p-6 shadow-sm border rounded-lg border-dark-700">
                     <CardTwo />
                   </div>
                 </div>
@@ -164,11 +166,11 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
               discountProducts?.length > 0 && (
                 <div
                   id="discount"
-                  className="bg-gray-50 lg:py-16 py-10 mx-auto max-w-screen-2xl px-3 sm:px-10"
+                  className="bg-dark-900 lg:py-16 py-10 mx-auto max-w-screen-2xl px-3 sm:px-10"
                 >
                   <div className="mb-10 flex justify-center">
                     <div className="text-center w-full lg:w-2/5">
-                      <h2 className="text-xl lg:text-2xl mb-2 font-serif font-semibold">
+                      <h2 className="text-xl lg:text-2xl mb-2 font-serif font-semibold text-gray-100">
                         <CMSkeleton
                           count={1}
                           height={30}
@@ -179,7 +181,7 @@ const Home = ({ popularProducts, discountProducts, attributes }) => {
                           }
                         />
                       </h2>
-                      <p className="text-base font-sans text-gray-600 leading-6">
+                      <p className="text-base font-sans text-gray-400 leading-6">
                         <CMSkeleton
                           count={5}
                           height={20}

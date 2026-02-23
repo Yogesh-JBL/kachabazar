@@ -18,22 +18,22 @@ const MobileFooter = () => {
 
   return (
     <>
-      <div className="flex flex-col h-full justify-between align-middle bg-white rounded cursor-pointer overflow-y-scroll flex-grow scrollbar-hide w-full">
+      <div className="flex flex-col h-full justify-between align-middle bg-dark-800 rounded cursor-pointer overflow-y-scroll flex-grow scrollbar-hide w-full">
         <CategoryDrawer className="w-6 h-6 drop-shadow-xl" />
       </div>
-      <footer className="lg:hidden fixed z-30 bottom-0 bg-emerald-500 flex items-center justify-between w-full h-16 px-3 sm:px-10">
+      <footer className="lg:hidden fixed z-30 bottom-0 glass-nav flex items-center justify-between w-full h-16 px-3 sm:px-10">
         <button
           aria-label="Bar"
           onClick={toggleCategoryDrawer}
           className="flex items-center justify-center flex-shrink-0 h-auto relative focus:outline-none"
         >
-          <span className="text-xl text-white">
+          <span className="text-xl text-gray-300 hover:text-neon-cyan transition-colors">
             <FiAlignLeft className="w-6 h-6 drop-shadow-xl" />
           </span>
         </button>
         <Link
           href="/"
-          className="text-xl text-white"
+          className="text-xl text-gray-300 hover:text-neon-cyan transition-colors"
           rel="noreferrer"
           aria-label="Home"
         >
@@ -42,9 +42,9 @@ const MobileFooter = () => {
 
         <button
           onClick={toggleCartDrawer}
-          className="h-9 w-9 relative whitespace-nowrap inline-flex items-center justify-center text-white text-lg"
+          className="h-9 w-9 relative whitespace-nowrap inline-flex items-center justify-center text-gray-300 hover:text-neon-cyan text-lg transition-colors"
         >
-          <span className="absolute z-10 top-0 right-0 inline-flex items-center justify-center p-1 h-5 w-5 text-xs font-bold leading-none text-red-100 transform translate-x-1/2 bg-red-500 rounded-full">
+          <span className="absolute z-10 top-0 right-0 inline-flex items-center justify-center p-1 h-5 w-5 text-xs font-bold leading-none text-white transform translate-x-1/2 bg-neon-pink rounded-full shadow-neon animate-glow-pulse">
             {totalItems}
           </span>
           <FiShoppingCart className="w-6 h-6 drop-shadow-xl" />
@@ -52,7 +52,7 @@ const MobileFooter = () => {
         <button
           aria-label="User"
           type="button"
-          className="text-xl text-white indicator justify-center"
+          className="text-xl text-gray-300 indicator justify-center hover:text-neon-cyan transition-colors"
         >
           {userInfo?.image ? (
             <Link href="/user/dashboard" className="relative top-1 w-6 h-6">
@@ -61,13 +61,13 @@ const MobileFooter = () => {
                 height={29}
                 src={userInfo.image}
                 alt="user"
-                className="rounded-full"
+                className="rounded-full ring-2 ring-neon-cyan/30"
               />
             </Link>
           ) : userInfo?.name ? (
             <Link
               href="/user/dashboard"
-              className="leading-none font-bold font-serif block"
+              className="leading-none font-bold font-serif block text-neon-cyan"
             >
               {userInfo?.name[0]}
             </Link>

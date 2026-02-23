@@ -15,7 +15,6 @@ const FeatureCard = () => {
       title: showingTranslateValue(
         storeCustomizationSetting?.footer?.shipping_card
       ),
-
       icon: FiTruck,
     },
     {
@@ -23,7 +22,6 @@ const FeatureCard = () => {
       title: showingTranslateValue(
         storeCustomizationSetting?.footer?.support_card
       ),
-
       icon: FiPhoneCall,
     },
     {
@@ -47,16 +45,16 @@ const FeatureCard = () => {
       {featurePromo.map((promo) => (
         <div
           key={promo.id}
-          className=" border-r border-gray-200 py-1 flex items-center justify-center bg-white"
+          className="border-r border-dark-600 py-1 flex items-center justify-center glass-card group hover:border-neon-cyan/30 transition-all duration-300"
         >
           <div className="mr-3">
             <promo.icon
-              className="flex-shrink-0 h-4 w-4 text-emerald-600"
+              className="flex-shrink-0 h-4 w-4 text-neon-cyan group-hover:text-neon-purple transition-colors"
               aria-hidden="true"
             />
           </div>
           <div className="">
-            <span className="block font-serif text-sm font-medium leading-5">
+            <span className="block font-serif text-sm font-medium leading-5 text-gray-300 group-hover:text-gray-100 transition-colors">
               {promo?.title}
             </span>
           </div>

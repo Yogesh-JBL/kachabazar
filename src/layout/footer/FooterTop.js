@@ -12,7 +12,7 @@ const FooterTop = () => {
   return (
     <div
       id="downloadApp"
-      className="bg-indigo-50 py-10 lg:py-16 bg-repeat bg-center overflow-hidden"
+      className="bg-gradient-to-r from-dark-800 via-dark-700 to-dark-800 py-10 lg:py-16 bg-repeat bg-center overflow-hidden border-t border-b border-dark-600"
     >
       <div className="max-w-screen-2xl mx-auto px-4 sm:px-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-3 gap-2 md:gap-3 lg:gap-3 items-center">

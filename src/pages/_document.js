@@ -22,6 +22,13 @@ class MyDocument extends Document {
       <Html lang="en">
         <Head>
           <link rel="icon" href={setting?.favicon || "/favicon.png"} />
+          <link rel="preconnect" href="https://fonts.googleapis.com" />
+          <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+          <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet"
+          />
+          <meta name="theme-color" content="#0a0a0f" />
           <meta
             property="og:title"
             content={
@@ -55,7 +62,7 @@ class MyDocument extends Document {
             }
           />
         </Head>
-        <body>
+        <body className="bg-dark-900 text-gray-100">
           <Main />
           <NextScript />
         </body>
